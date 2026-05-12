@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Bet Podcast — Concept 02: The Cinematic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700;800&display=swap" />
+<style>
+  :root{
+    --bone:#F1E7D3;
+    --parchment:#EADFC7;
+    --cream:#F6EEDB;
+    --logo-cream:#EEE6DB;
+    --ink:#2A1E16;
+    --logo-brown:#4B4339;
+    --walnut:#3A2A1F;
+    --garnet:#6E1E20;
+    --brass:#B4884A;
+    --sage:#8A9A82;
+    --terracotta:#AB5648;
+    --muted:#7a6b58;
+    --muted-dark:#a39684;
+    --rule:#d8cdb6;
+    --rule-dark:rgba(238,230,219,.14);
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#1a120c;color:var(--cream);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block;height:auto}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:0 56px}
+  @media(max-width:768px){.wrap{padding:0 22px}}
+
+  /* ============== NAV ============== */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:22px 0;transition:background .3s ease,backdrop-filter .3s ease,transform .35s cubic-bezier(.22,.61,.36,1),opacity .25s ease}
+  .nav.scrolled{background:rgba(26,18,12,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule-dark)}
+  .nav.hidden{transform:translateY(-100%);opacity:0;pointer-events:none}
+  .nav .row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .nav .brand{display:flex;align-items:center}
+  .nav .brand .logo{height:46px;width:auto;color:var(--logo-cream)}
+  @media(max-width:768px){.nav .brand .logo{height:38px}}
+  .nav .right-cluster{display:flex;align-items:center;gap:18px}
+  .nav .links{display:flex;gap:32px;align-items:center}
+  .nav .links a{font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);opacity:.8;transition:opacity .15s ease}
+  .nav .links a:hover{opacity:1;color:var(--brass)}
+  .nav .search-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:transparent;border:1px solid rgba(238,230,219,.22);color:var(--cream);cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;padding:0}
+  .nav .search-btn:hover{background:rgba(238,230,219,.08);border-color:var(--brass);color:var(--brass)}
+  .nav .search-btn svg{width:18px;height:18px}
+  .nav .listen-btn{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--ink);background:var(--cream);padding:12px 18px;border-radius:1px}
+  .nav .listen-btn:hover{background:var(--brass);color:var(--cream)}
+  @media(max-width:768px){.nav .links{display:none}}
+
+  /* ============== SEARCH PANEL ============== */
+  .search-panel{position:fixed;top:0;left:0;right:0;bottom:0;z-index:40;pointer-events:none;visibility:hidden}
+  .search-panel.open{pointer-events:auto;visibility:visible}
+  .search-panel .backdrop{position:absolute;inset:0;background:rgba(13,9,5,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
+  .search-panel.open .backdrop{opacity:1}
+  .search-panel .container{position:relative;max-width:680px;margin:88px auto 0;background:var(--cream);border:1px solid var(--rule);border-radius:6px;box-shadow:0 30px 70px -20px rgba(13,9,5,.55);overflow:hidden;transform:translateY(-12px) scale(.98);opacity:0;transition:transform .28s cubic-bezier(.22,.61,.36,1),opacity .22s ease}
+  .search-panel.open .container{transform:translateY(0) scale(1);opacity:1}
+  @media(max-width:768px){.search-panel .container{margin:80px 16px 0}}
+  .search-panel .input-row{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--rule)}
+  .search-panel .input-row .search-icon{width:20px;height:20px;color:var(--muted);flex:none}
+  .search-panel input{flex:1;background:transparent;border:none;outline:none;font-family:var(--serif);font-style:italic;font-weight:300;font-size:22px;color:var(--ink);letter-spacing:-.005em;min-width:0}
+  .search-panel input::placeholder{color:var(--muted)}
+  .search-panel .shortcut{font-family:var(--sans);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;padding:5px 8px;border:1px solid var(--rule);border-radius:3px;background:var(--bone);flex:none}
+  .search-panel .close-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:transparent;border:none;color:var(--muted);cursor:pointer;flex:none;transition:background .15s ease,color .15s ease}
+  .search-panel .close-btn:hover{background:var(--bone);color:var(--ink)}
+  .search-panel .close-btn svg{width:16px;height:16px}
+  .search-panel .results{max-height:60vh;overflow-y:auto}
+  .search-panel .empty,.search-panel .no-results{padding:24px 22px;color:var(--muted);font-family:var(--sans);font-size:13px;line-height:1.55}
+  .search-panel .empty .label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:800;margin-bottom:14px;display:block}
+  .search-panel .empty .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .search-panel .empty .chip{background:var(--bone);border:1px solid var(--rule);border-radius:30px;padding:7px 13px;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink);cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .search-panel .empty .chip:hover{background:var(--terracotta);color:var(--cream);border-color:var(--terracotta)}
+  .search-panel .result{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;padding:14px 22px;cursor:pointer;border-bottom:1px solid var(--rule);transition:background .12s ease;text-decoration:none}
+  .search-panel .result:last-child{border-bottom:none}
+  .search-panel .result:hover,.search-panel .result.active{background:var(--bone)}
+  .search-panel .result .ep-num{font-family:var(--serif);font-style:italic;color:var(--terracotta);font-size:18px;text-align:center;line-height:1}
+  .search-panel .result .info .title{font-family:var(--serif);font-weight:400;font-size:15px;color:var(--ink);line-height:1.28;margin:0;letter-spacing:-.005em}
+  .search-panel .result .info .title em{font-style:italic;color:var(--terracotta)}
+  .search-panel .result .info .guest{font-family:var(--sans);font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.005em}
+  .search-panel .result .type{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:800;font-family:var(--sans)}
+  .search-panel mark{background:rgba(171,86,72,.16);color:var(--terracotta);padding:0 2px;border-radius:2px;font-style:inherit}
+
+  /* ============== HERO (full-bleed) ============== */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 64px;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;z-index:0;background:url('assets/Photography/Rita_texture_redgradient1.jpg') 50% 30%/cover;filter:contrast(1.05) saturate(.92)}
+  .hero .bg::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(180deg,rgba(26,18,12,.62) 0%,rgba(26,18,12,.15) 28%,rgba(26,18,12,.05) 55%,rgba(26,18,12,.85) 100%),
+    linear-gradient(95deg,rgba(26,18,12,.55) 0%,rgba(26,18,12,.15) 45%,rgba(26,18,12,0) 70%)
+  }
+  .hero .grain{position:absolute;inset:0;z-index:1;opacity:.32;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9 0 0 0 0 .82 0 0 0 0 .65 0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+  .hero .content{position:relative;z-index:2}
+  .hero .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:80px;align-items:end}
+  @media(max-width:960px){.hero .grid{grid-template-columns:1fr;gap:36px}}
+
+  .hero .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:800;display:flex;align-items:center;gap:14px;margin-bottom:32px}
+  .hero .eyebrow .dot{width:5px;height:5px;background:var(--brass);border-radius:50%}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(48px,8.4vw,138px);line-height:.92;letter-spacing:-.028em;margin:0;color:var(--cream);text-shadow:0 2px 24px rgba(0,0,0,.4)}
+  .hero h1 em{font-style:italic;color:var(--sage);font-weight:300}
+  .hero .lede{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(18px,1.8vw,24px);line-height:1.42;color:#e8dcc4;max-width:34ch;margin:32px 0 0;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+  .hero .meta{display:flex;align-items:flex-end;gap:36px;margin-top:48px;flex-wrap:wrap}
+  .hero .meta .item{display:flex;flex-direction:column;gap:4px}
+  .hero .meta .lbl{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:700}
+  .hero .meta .val{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--cream);letter-spacing:.005em}
+
+  .hero .play-cta{display:inline-flex;align-items:center;gap:14px;background:var(--cream);color:var(--ink);padding:14px 26px 14px 16px;border-radius:1px;font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:background .2s ease,transform .2s ease;align-self:flex-start}
+  .hero .play-cta:hover{background:var(--brass);transform:translateY(-2px)}
+  .hero .play-cta .play-icon{width:38px;height:38px;color:var(--ink);flex:none}
+
+  .hero .right-card{background:rgba(26,18,12,.55);border:1px solid rgba(238,230,219,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:2px;padding:28px 28px 26px}
+  .hero .right-card .lbl{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:700;margin-bottom:12px}
+  .hero .right-card p{font-family:var(--serif);font-weight:300;font-size:22px;line-height:1.22;color:var(--cream);margin:0;letter-spacing:-.005em}
+  .hero .right-card p em{font-style:italic;color:var(--sage);font-weight:300}
+  .hero .right-card .src{font-family:var(--sans);font-size:11px;color:var(--muted-dark);letter-spacing:.06em}
+
+  .hero .scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--brass);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;opacity:.78}
+  .hero .scroll-cue .line{width:1px;height:32px;background:var(--brass);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.4;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ============== Shared light-mode section bits ============== */
+  .light{background:var(--bone);color:var(--ink)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:60px}
+  .section-head .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--terracotta);font-weight:800;display:flex;align-items:center;gap:14px}
+  .section-head .eyebrow .n{font-family:var(--serif);font-style:italic;color:var(--terracotta);font-size:18px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1}
+  .section-head .eyebrow .dot{width:5px;height:5px;background:var(--terracotta);border-radius:50%}
+  .section-head .all{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+  .section-head .all:hover{color:var(--terracotta);border-color:var(--terracotta)}
+
+  /* ============== LATEST (B-FRAME WINDOW) ============== */
+  .latest{padding:160px 0 140px;position:relative}
+  .latest-card{background:var(--cream);border:1px solid var(--rule);border-radius:3px;padding:60px 60px 64px;box-shadow:0 1px 0 rgba(42,30,22,.04), 0 24px 50px -28px rgba(42,30,22,.18)}
+  @media(max-width:960px){.latest-card{padding:40px 28px 44px}}
+
+  .latest-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+  @media(max-width:960px){.latest-grid{grid-template-columns:1fr;gap:40px}}
+
+  /* Latest episode photo */
+  .latest-photo{position:relative;aspect-ratio:4/5;background:url('assets/Photography/RitaMcNeilDanishPortrait-43.jpg') center 18%/cover;border-radius:2px;overflow:hidden;border:1px solid var(--rule);filter:contrast(1.04) saturate(.95)}
+  .latest-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(26,18,12,.4) 100%);pointer-events:none}
+  .latest-photo .label{position:absolute;left:18px;bottom:18px;background:var(--bone);color:var(--ink);font-family:var(--serif);font-style:italic;font-size:14px;padding:10px 18px;border-radius:1px;border:1px solid var(--rule);box-shadow:0 18px 40px -16px rgba(42,30,22,.25);z-index:2}
+  .latest-photo .label b{font-style:normal;font-weight:500;letter-spacing:.005em}
+
+  .latest-body .epno{font-family:var(--serif);font-style:italic;color:var(--terracotta);font-size:18px;letter-spacing:0;display:block;margin-bottom:18px}
+  .latest-body h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.6vw,58px);line-height:1.02;letter-spacing:-.022em;margin:0;color:var(--ink)}
+  .latest-body h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .latest-body .guest{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:18px;margin:18px 0 0}
+  .latest-body .guest b{color:var(--ink);font-style:normal;font-weight:500}
+  .latest-body .desc{font-family:var(--sans);font-size:15px;line-height:1.65;color:var(--ink);margin:24px 0 0;max-width:50ch;font-weight:400;opacity:.88}
+  .latest-body .actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .latest-body .play{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--cream);padding:11px 26px 11px 16px;border-radius:1px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:background .2s ease}
+  .latest-body .play:hover{background:var(--terracotta)}
+  .latest-body .play .play-icon{width:32px;height:32px;color:var(--cream);flex:none}
+  .latest-body .secondary{display:inline-flex;align-items:center;gap:10px;color:var(--ink);padding:15px 22px;border:1px solid var(--ink);border-radius:1px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;transition:background .15s ease,color .15s ease}
+  .latest-body .secondary:hover{background:var(--ink);color:var(--cream)}
+
+  /* ============== ABOUT RITA ============== */
+  .about{padding:140px 0;position:relative}
+  .about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:center}
+  @media(max-width:960px){.about-grid{grid-template-columns:1fr;gap:40px}}
+  .about-portrait{aspect-ratio:4/5;background:url('assets/Photography/RitaMcNeilDanishPortrait-15.jpg') center 25%/cover;border-radius:2px;position:relative;overflow:hidden;filter:contrast(1.04) saturate(.92)}
+  .about-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(26,18,12,.4) 100%);pointer-events:none}
+  .about-portrait .signoff{position:absolute;bottom:18px;left:18px;color:var(--cream);font-family:var(--serif);font-style:italic;font-size:14px;text-shadow:0 1px 10px rgba(0,0,0,.5);z-index:2}
+  .about-portrait .signoff b{font-style:normal;font-weight:500}
+
+  .about-body .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--terracotta);font-weight:800;margin-bottom:18px}
+  .about-body h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;color:var(--ink)}
+  .about-body h3 em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .about-body p{font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.7;color:var(--ink);margin:24px 0 0;max-width:54ch;opacity:.9}
+  .about-body .pillars{display:flex;gap:0;margin-top:36px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:18px 0}
+  @media(max-width:768px){.about-body .pillars{flex-wrap:wrap;gap:8px;justify-content:flex-start}}
+  .about-body .pillar{flex:1;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--terracotta);text-align:center}
+  .about-body .pillar + .pillar{border-left:1px solid var(--rule)}
+  @media(max-width:768px){.about-body .pillar{flex:none;text-align:left;padding-right:14px}.about-body .pillar + .pillar{border-left:none}}
+
+  /* ============== EPISODE GRID ============== */
+  .episodes{padding:140px 0}
+  .ep-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:960px){.ep-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+  .ep-card{position:relative;aspect-ratio:3/4;border-radius:2px;overflow:hidden;background:#0d0905;display:flex;align-items:flex-end;padding:18px;color:var(--cream);transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 1px 0 rgba(42,30,22,.06), 0 14px 30px -18px rgba(42,30,22,.25)}
+  .ep-card:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(42,30,22,.06), 0 30px 50px -22px rgba(42,30,22,.3)}
+  .ep-card .img{position:absolute;inset:0;background-size:cover;background-position:center 20%;filter:saturate(.78) contrast(1.05) brightness(.92);transition:filter .3s ease,transform .6s ease}
+  .ep-card:hover .img{filter:saturate(.9) contrast(1.05) brightness(1);transform:scale(1.04)}
+  .ep-card .wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,18,12,.1) 0%,rgba(26,18,12,.2) 35%,rgba(26,18,12,.92) 100%)}
+  .ep-card .ep-meta{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:baseline;z-index:2}
+  .ep-card .num{font-family:var(--serif);font-style:italic;color:var(--brass);font-size:18px;letter-spacing:0;line-height:1}
+  .ep-card .duration{font-family:var(--sans);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:700;line-height:1}
+  .ep-card .body{position:relative;z-index:2;width:100%}
+  .ep-card .title{font-family:var(--serif);font-weight:300;font-size:20px;line-height:1.12;color:var(--cream);letter-spacing:-.005em;margin:0 0 8px}
+  .ep-card .title em{font-style:italic;color:var(--sage)}
+  .ep-card .guest{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass);font-weight:600}
+
+  /* ============== LISTEN STRIP ============== */
+  .listen{padding:140px 0;position:relative}
+  .listen-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
+  @media(max-width:960px){.listen-grid{grid-template-columns:1fr;gap:40px}}
+  .listen .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--terracotta);font-weight:800;margin-bottom:18px}
+  .listen h3{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;color:var(--ink);max-width:18ch}
+  .listen h3 em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .listen p.lede{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:18px;margin:20px 0 0;line-height:1.42;max-width:38ch}
+
+  /* Notify form */
+  .notify-form{display:flex;gap:0;align-items:center;border-bottom:1px solid var(--ink);max-width:480px;margin-top:36px}
+  .notify-form input{flex:1;background:transparent;border:none;outline:none;color:var(--ink);font-family:var(--serif);font-style:italic;font-size:18px;padding:14px 0;letter-spacing:.005em}
+  .notify-form input::placeholder{color:var(--muted)}
+  .notify-form button{background:transparent;border:none;color:var(--terracotta);font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;padding:14px 4px 14px 18px;cursor:pointer;transition:color .15s ease}
+  .notify-form button:hover{color:var(--ink)}
+  .notify-helper{margin-top:10px;font-size:11px;color:var(--muted);letter-spacing:.04em;font-family:var(--sans)}
+
+  /* Platform cards */
+  .platforms{display:flex;flex-direction:column;gap:10px}
+  .plat{display:flex;align-items:center;justify-content:space-between;background:var(--cream);border:1px solid var(--rule);padding:18px 20px;border-radius:2px;transition:background .15s ease,border-color .15s ease,transform .15s ease;gap:18px}
+  .plat:hover{background:#fff5e0;border-color:var(--terracotta);transform:translateX(2px)}
+  .plat .left{display:flex;align-items:center;gap:16px}
+  .plat .logo{flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+  .plat .logo svg{width:36px;height:36px;display:block}
+  .plat .pname{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);line-height:1}
+  .plat .right{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:700}
+  .plat .right .arr{font-size:14px;line-height:1}
+  .plat:hover .right{color:var(--ink)}
+
+  /* ============== FOOTER ============== */
+  footer{background:var(--walnut);color:#cdbfa6;padding:64px 0 40px;border-top:1px solid var(--rule-dark)}
+  footer .row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+  @media(max-width:768px){footer .row{grid-template-columns:1fr 1fr;gap:32px}}
+  footer .brand{display:inline-flex;align-items:center;margin-bottom:22px}
+  footer .brand .mark{width:auto;height:46px;color:var(--logo-cream)}
+  footer .tag{font-family:var(--serif);font-style:italic;font-size:18px;color:#cdbfa6;max-width:32ch;line-height:1.45;margin:0;font-weight:300}
+  footer .col h5{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:800;margin:6px 0 14px}
+  footer .col a{display:block;font-family:var(--sans);font-size:13px;color:#cdbfa6;padding:4px 0;letter-spacing:.005em;transition:color .15s ease}
+  footer .col a:hover{color:var(--cream)}
+  footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(238,230,219,.12);display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#7a6b58;letter-spacing:.06em;flex-wrap:wrap;gap:10px}
+  footer .legal em{color:var(--brass);font-style:italic}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- B icon mark only (used in footer) -->
+    <symbol id="bm" viewBox="0 0 61.88 82.54">
+      <path d="M3.58,2.98l25.92,21.59c.91.76,1.44,1.88,1.44,3.07v27.49s0,0,0,0v12.99c0,1.56-1.83,2.42-3.03,1.41l-7.32-6.14-.04.03L2.73,48.57c-1.08-.9-2.73-.13-2.73,1.28v29.56c0,1.73,1.41,3.14,3.14,3.14h45.48l1.08-.55,10.65-8.38c.96-.76,1.53-1.92,1.53-3.14v-15.93c0-1.9-.84-3.7-2.3-4.91l-9.4-7.83c-.53-.45-.52-1.27.02-1.7l10.15-7.99c.96-.76,1.53-1.92,1.53-3.14V12.47c0-1.37-.61-2.66-1.66-3.54l-9.18-7.64c-1-.84-2.27-1.29-3.57-1.29H4.66c-1.58,0-2.29,1.97-1.08,2.98Z" fill="currentColor"/>
+      <path d="M2.02,16.17l17.79,14.85c.48.4.76.99.76,1.62v13.43c0,1.12-1.31,1.73-2.17,1.01l-10.8-9.1c-.96-.81-2.34-.83-3.33-.06l-2.86,2.25C.84,40.62,0,40.21,0,39.48v-17.78s0-4.6,0-4.6c0-1.04,1.22-1.61,2.02-.94Z" fill="#AB5648"/>
+    </symbol>
+    <!-- Material Symbols: play_circle (filled) -->
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+    </symbol>
+    <!-- Material Symbols: search -->
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+    </symbol>
+    <!-- Material Symbols: close -->
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+    </symbol>
+    <!-- Full horizontal lockup: B mark + "The Bet" / "Podcast" wordmark -->
+    <symbol id="bm-full" viewBox="0 0 169.57 72.25">
+      <!-- terracotta speech bubble inside the B -->
+      <path fill="#AB5648" d="M1.76,14.1l15.51,12.95c.42.35.66.87.66,1.41v11.71c0,.98-1.14,1.51-1.89.88l-9.42-7.94c-.83-.7-2.04-.72-2.9-.05l-2.49,1.96C.73,35.42,0,35.06,0,34.43v-15.5s0-4.01,0-4.01C0,14.01,1.06,13.52,1.76,14.1Z"/>
+      <g fill="currentColor">
+        <!-- B body -->
+        <path d="M3.12,2.6l22.6,18.83c.8.66,1.25,1.64,1.25,2.68v23.97s0,0,0,0v11.33c0,1.36-1.59,2.11-2.64,1.23l-6.38-5.36-.03.03-15.55-12.96c-.95-.79-2.38-.12-2.38,1.12v25.77c0,1.51,1.23,2.74,2.74,2.74h39.66l.94-.48,9.29-7.31c.84-.66,1.33-1.67,1.33-2.74v-13.89c0-1.65-.73-3.22-2.01-4.28l-8.19-6.83c-.47-.39-.46-1.11.02-1.48l8.85-6.96c.84-.66,1.33-1.67,1.33-2.74v-14.39c0-1.19-.53-2.32-1.44-3.08l-8-6.67c-.87-.73-1.98-1.13-3.11-1.13H4.06c-1.38,0-2,1.72-.94,2.6Z"/>
+        <!-- "The Bet" (top row) -->
+        <path d="M67.6,25.73h10.78c.32,0,.57-.05.77-.16.19-.1.36-.2.51-.3.15-.09.32-.14.51-.14.24,0,.42.06.55.18s.23.32.31.61l1.01,4.73c.05.22.04.4-.04.54-.07.14-.2.23-.38.26-.18.04-.33.02-.47-.05s-.25-.21-.33-.39c-.49-1.17-.91-2.05-1.26-2.63-.35-.58-.72-.97-1.09-1.18s-.84-.31-1.4-.31h-2.35v17.64c0,.2.06.36.19.48s.3.22.54.29l1,.18c.35.1.52.29.52.57,0,.34-.22.51-.67.51h-6.61c-.23,0-.4-.04-.51-.13-.11-.09-.17-.21-.17-.37,0-.28.18-.47.54-.57l1.01-.18c.24-.07.42-.17.54-.29s.18-.29.18-.48v-17.64h-2.35c-.56,0-1.02.1-1.4.31-.38.21-.74.6-1.09,1.18-.35.58-.76,1.45-1.25,2.61-.09.19-.2.32-.33.39s-.29.09-.47.05c-.18-.03-.3-.12-.37-.26-.07-.14-.08-.33-.04-.54l.98-4.73c.08-.29.19-.49.33-.61.14-.12.33-.18.57-.18.19,0,.35.05.5.14.14.09.31.19.51.3.19.1.45.16.77.16Z"/>
+        <path d="M87.88,25.35v19.23c0,.27.05.47.14.6.09.13.24.22.44.27l.69.16c.3.09.45.25.45.48,0,.32-.21.48-.64.48h-5.34c-.21,0-.37-.04-.47-.13-.1-.08-.16-.2-.16-.35,0-.11.04-.21.12-.29.08-.08.21-.15.39-.19l.71-.16c.19-.05.33-.14.43-.27.1-.13.15-.32.15-.58v-17.19c0-.21-.04-.37-.1-.47-.07-.1-.19-.16-.37-.17l-1-.04c-.17-.02-.29-.06-.36-.13-.08-.07-.11-.16-.11-.27,0-.12.04-.22.12-.3.08-.08.23-.15.45-.22l2.55-.88c.29-.11.53-.19.71-.24.19-.05.36-.08.51-.08.24,0,.42.07.54.19.12.13.18.31.18.55ZM87.48,36.31l-.55-.54.64-.57c1.16-1.04,2.16-1.78,2.99-2.21.83-.43,1.64-.65,2.41-.65,1.18,0,2.09.39,2.74,1.17.64.78,1.04,1.84,1.19,3.18l.91,7.84c.04.28.11.49.2.62.09.14.25.24.45.3l.62.15c.17.04.29.1.37.19.08.08.12.18.12.29,0,.15-.05.27-.15.35-.1.08-.26.13-.49.13h-5.36c-.43,0-.64-.16-.64-.48,0-.23.14-.39.43-.48l.71-.16c.21-.05.37-.15.48-.3.11-.15.15-.35.12-.61l-.89-7.38c-.12-.99-.37-1.73-.75-2.23s-.96-.74-1.72-.74c-.47,0-.96.13-1.49.39-.53.26-1.1.66-1.73,1.18l-.62.54Z"/>
+        <path d="M112.81,37.92c0,.43-.13.75-.39.98s-.63.34-1.12.34h-9.48v-.89h7.12c.47,0,.7-.21.7-.64,0-1.34-.29-2.39-.86-3.14-.57-.75-1.33-1.13-2.29-1.13-.75,0-1.41.22-1.98.66s-1.01,1.05-1.34,1.85c-.33.79-.49,1.72-.49,2.78,0,1.98.47,3.49,1.41,4.51.94,1.02,2.18,1.53,3.71,1.53.98,0,1.84-.23,2.57-.68.73-.45,1.23-1.05,1.51-1.79.12-.16.22-.27.3-.33.08-.06.16-.09.25-.09.14,0,.24.05.29.16.05.11.08.24.08.39-.06.82-.36,1.57-.89,2.25-.54.67-1.24,1.21-2.11,1.62-.87.4-1.87.6-2.99.6-1.37,0-2.58-.29-3.63-.86s-1.87-1.39-2.46-2.44c-.59-1.05-.88-2.29-.88-3.71s.29-2.74.86-3.88c.57-1.14,1.38-2.03,2.44-2.69,1.06-.65,2.31-.98,3.76-.98,1.21,0,2.26.24,3.14.71.88.48,1.57,1.13,2.05,1.97.48.84.72,1.8.72,2.89Z"/>
+        <path d="M135.41,41.53c0,1.48-.63,2.69-1.91,3.62s-3.15,1.41-5.63,1.41h-9.42c-.23,0-.4-.04-.51-.13-.11-.09-.16-.21-.16-.37,0-.28.17-.47.52-.57l1.01-.18c.24-.07.42-.17.54-.29.12-.12.19-.29.19-.5v-16.77c0-.2-.06-.36-.19-.48-.12-.12-.31-.22-.54-.29l-1.01-.18c-.35-.1-.52-.29-.52-.57,0-.17.05-.3.16-.38s.28-.13.51-.13h7.34c1.79,0,3.31.25,4.57.75,1.26.5,2.22,1.2,2.87,2.08.65.89.98,1.92.98,3.09,0,.99-.27,1.88-.81,2.67s-1.34,1.42-2.41,1.88c-1.07.47-2.4.7-4.01.7l.88-.39c1.54,0,2.87.22,4,.65,1.13.43,2,1.02,2.62,1.78.62.75.92,1.62.92,2.59ZM126.52,37.29h-4v-.97h3.84c.96,0,1.78-.18,2.45-.54.67-.36,1.18-.87,1.53-1.55.35-.67.53-1.48.53-2.43,0-1-.21-1.88-.64-2.63-.43-.75-1.05-1.34-1.88-1.76-.82-.42-1.84-.63-3.04-.63h-1.82v17.46c0,.43.14.74.41.95.27.21.69.31,1.26.31h2.02c1.03,0,1.9-.17,2.59-.51.69-.34,1.22-.81,1.58-1.43.36-.62.54-1.32.54-2.1,0-1.25-.45-2.26-1.35-3.03s-2.24-1.15-4.02-1.15Z"/>
+        <path d="M149.77,37.92c0,.43-.13.75-.39.98s-.63.34-1.12.34h-9.48v-.89h7.12c.47,0,.7-.21.7-.64,0-1.34-.29-2.39-.86-3.14-.57-.75-1.33-1.13-2.29-1.13-.75,0-1.41.22-1.98.66s-1.01,1.05-1.34,1.85c-.33.79-.49,1.72-.49,2.78,0,1.98.47,3.49,1.41,4.51.94,1.02,2.18,1.53,3.71,1.53.98,0,1.84-.23,2.57-.68.73-.45,1.23-1.05,1.51-1.79.12-.16.22-.27.3-.33.08-.06.16-.09.25-.09.14,0,.24.05.29.16.05.11.08.24.08.39-.06.82-.36,1.57-.89,2.25-.54.67-1.24,1.21-2.11,1.62-.87.4-1.87.6-2.99.6-1.37,0-2.58-.29-3.63-.86s-1.87-1.39-2.46-2.44c-.59-1.05-.88-2.29-.88-3.71s.29-2.74.86-3.88c.57-1.14,1.38-2.03,2.44-2.69,1.06-.65,2.31-.98,3.76-.98,1.21,0,2.26.24,3.14.71.88.48,1.57,1.13,2.05,1.97.48.84.72,1.8.72,2.89Z"/>
+        <path d="M152.18,33.84l-.83-.22c-.24-.06-.4-.13-.48-.22-.08-.09-.13-.19-.13-.3,0-.15.05-.26.15-.33.1-.07.23-.11.4-.11h1c.25,0,.45-.04.6-.12.15-.08.29-.23.39-.45l1.26-2.19c.14-.23.28-.39.42-.48.14-.09.29-.14.45-.14s.28.05.37.15c.09.1.13.24.13.43v13.08c0,.69.14,1.22.43,1.58s.68.54,1.18.54c.36,0,.63-.06.83-.18.2-.12.36-.26.48-.42.12-.16.23-.3.34-.42.11-.12.23-.2.37-.22.13,0,.23.02.29.1.06.08.09.2.08.38-.02.44-.18.85-.48,1.23-.3.38-.71.69-1.24.94-.53.24-1.14.36-1.83.36-1.08,0-1.95-.28-2.59-.85-.65-.57-.97-1.41-.97-2.54v-8.78c0-.23-.05-.4-.14-.53-.09-.12-.26-.22-.5-.28ZM154.56,33.76v-1.12h4.66c.19,0,.33.03.44.1.1.07.16.18.16.33,0,.19-.1.35-.3.48-.2.13-.51.2-.94.2h-4.02Z"/>
+        <!-- "Podcast" (bottom row) -->
+        <path d="M85.37,58.56c0,1.27-.32,2.38-.95,3.32-.63.94-1.53,1.67-2.69,2.2-1.16.52-2.51.78-4.05.78-1.04,0-2.01-.11-2.9-.33-.89-.22-1.65-.54-2.3-.95l.18-1.01c.36.23.76.43,1.21.59.45.17.93.3,1.44.38.51.08,1.02.13,1.53.13,1,0,1.89-.2,2.66-.61.77-.41,1.37-1,1.8-1.79.43-.78.65-1.71.65-2.78,0-1.27-.26-2.38-.79-3.32s-1.27-1.67-2.23-2.2c-.96-.52-2.1-.78-3.42-.78h-1.56v17.7c0,.2.06.37.18.5s.3.23.54.28l1.5.18c.2.02.34.08.43.17s.13.23.13.39c0,.16-.05.28-.16.37-.1.09-.28.13-.51.13h-7.14c-.23,0-.4-.04-.51-.13-.11-.09-.16-.21-.16-.37,0-.28.17-.47.51-.57l1.01-.18c.25-.07.43-.17.55-.29s.18-.29.18-.48v-16.77c0-.2-.06-.36-.18-.49-.12-.13-.3-.23-.54-.3l-1.01-.18c-.35-.1-.52-.29-.52-.57,0-.17.05-.3.16-.38s.28-.13.51-.13h6.68c2.04,0,3.79.32,5.25.97,1.46.65,2.58,1.53,3.36,2.65.78,1.12,1.17,2.41,1.17,3.87Z"/>
+        <path d="M93,57.71c1.43,0,2.7.31,3.8.92s1.97,1.47,2.6,2.57.94,2.36.94,3.79-.32,2.63-.95,3.73c-.64,1.1-1.51,1.96-2.63,2.58-1.12.62-2.41.94-3.88.94s-2.71-.31-3.81-.93c-1.1-.62-1.97-1.48-2.6-2.58-.63-1.1-.95-2.35-.95-3.76s.32-2.67.95-3.76c.64-1.09,1.51-1.94,2.63-2.57,1.12-.62,2.41-.94,3.89-.94ZM94.02,71.05c.81-.12,1.48-.46,2-1.02.52-.56.87-1.32,1.05-2.27.18-.95.16-2.07-.06-3.36-.21-1.3-.56-2.38-1.04-3.24-.49-.86-1.08-1.48-1.78-1.86-.7-.38-1.48-.51-2.33-.39-.81.12-1.48.46-2,1.01-.52.56-.87,1.31-1.04,2.26-.17.95-.16,2.08.05,3.38.22,1.29.57,2.36,1.06,3.22s1.08,1.48,1.78,1.87c.69.39,1.46.52,2.31.4Z"/>
+        <path d="M101.53,65.29c0-1.56.31-2.9.92-4.03.62-1.13,1.44-2.01,2.48-2.63s2.19-.93,3.46-.93c1.18,0,2.22.29,3.13.86s1.63,1.38,2.19,2.42l-.7.71c-.49-.88-1.08-1.55-1.79-2.01-.71-.46-1.48-.68-2.3-.68-.77,0-1.47.22-2.1.65s-1.12,1.09-1.48,1.96c-.36.88-.54,1.99-.54,3.34,0,1.25.17,2.3.52,3.16.35.85.82,1.49,1.42,1.92.6.43,1.29.64,2.06.64s1.53-.23,2.24-.68c.71-.45,1.36-1.13,1.96-2.03l.46.73c-.77,1.14-1.66,2.02-2.65,2.63-.99.62-2.07.92-3.23.92s-2.2-.29-3.11-.89c-.91-.59-1.63-1.41-2.15-2.45-.52-1.04-.78-2.25-.78-3.62ZM112.37,69.53l-.07-.1v-16.67c0-.21-.04-.37-.1-.47-.07-.1-.19-.16-.36-.17l-1.04-.04c-.16-.02-.27-.06-.33-.13-.06-.07-.1-.16-.1-.27,0-.12.04-.22.12-.3.08-.08.22-.15.43-.22l2.53-.88c.3-.11.54-.19.73-.24.19-.05.36-.08.51-.08.23,0,.4.07.53.19.12.13.19.31.19.55v19.23c0,.27.05.47.15.6.1.13.25.22.45.27l.67.15c.18.05.31.11.38.19.07.08.11.18.11.3,0,.15-.05.27-.16.35-.1.08-.26.13-.47.13h-2.74c-.43,0-.77-.12-1.03-.37s-.39-.6-.39-1.06v-.95Z"/>
+        <path d="M130.84,61.52c0,.48-.15.87-.45,1.18s-.7.46-1.2.46-.9-.14-1.17-.42c-.27-.28-.41-.66-.41-1.12v-.49c0-.7-.24-1.27-.71-1.69-.48-.42-1.14-.63-1.98-.63-.75,0-1.43.22-2.02.65-.59.43-1.05,1.04-1.39,1.83-.34.79-.51,1.72-.51,2.79,0,1.29.22,2.38.66,3.28.44.9,1.04,1.58,1.81,2.04.76.46,1.64.69,2.63.69s1.76-.22,2.44-.65,1.17-1.02,1.46-1.74c.13-.15.24-.26.32-.32.08-.06.18-.1.28-.1.12,0,.21.05.26.16.05.11.08.23.08.37-.09.83-.39,1.59-.9,2.25-.51.67-1.19,1.2-2.04,1.59-.85.39-1.82.59-2.91.59-1.36,0-2.57-.29-3.62-.86-1.05-.58-1.87-1.39-2.46-2.44-.59-1.05-.88-2.29-.88-3.72s.3-2.68.9-3.81c.6-1.13,1.44-2.03,2.52-2.71,1.08-.67,2.34-1.01,3.78-1.01,1.14,0,2.12.18,2.94.54.82.36,1.45.83,1.89,1.41.44.59.66,1.22.66,1.89Z"/>
+        <path d="M132.71,68.83c0-1.17.52-2.13,1.56-2.87,1.04-.75,2.49-1.12,4.35-1.12.67,0,1.29.07,1.85.19s1.05.29,1.47.49l-.22.76c-.41-.17-.83-.31-1.26-.42-.43-.11-.91-.17-1.42-.17-.97,0-1.73.23-2.28.7-.55.47-.83,1.11-.83,1.93s.23,1.42.68,1.85,1.03.64,1.75.64c.64,0,1.27-.15,1.88-.44.61-.29,1.13-.71,1.56-1.26l.3.65c-.58.78-1.32,1.39-2.23,1.82s-1.88.65-2.92.65c-1.25,0-2.27-.3-3.05-.92-.78-.61-1.18-1.44-1.18-2.49ZM141.51,70.11v-.28l-.19-.07v-8.54c0-.85-.21-1.51-.64-1.97-.43-.46-1.03-.69-1.82-.69s-1.32.16-1.7.48c-.38.32-.57.69-.57,1.12v1.18c0,.47-.15.83-.46,1.09s-.73.39-1.28.39c-.47,0-.83-.13-1.08-.38-.25-.25-.38-.58-.38-.99,0-.61.24-1.19.71-1.76.47-.57,1.16-1.04,2.06-1.41.9-.37,1.99-.55,3.27-.55,1.68,0,2.92.36,3.74,1.09.81.72,1.22,1.69,1.22,2.9v8.05c0,.32.06.55.19.71.12.15.3.23.51.23.25,0,.42-.06.53-.17.1-.11.2-.23.28-.35.04-.06.08-.11.13-.15.05-.04.12-.06.21-.06.1,0,.17.04.21.1s.06.16.06.27c0,.29-.09.58-.28.87-.19.29-.47.54-.84.74s-.84.3-1.41.3c-.77,0-1.38-.18-1.82-.54s-.66-.89-.66-1.58Z"/>
+        <path d="M153.06,58.74c-.74,0-1.33.19-1.77.57-.44.38-.65.89-.65,1.51,0,.39.09.73.28,1.04.18.31.51.59.97.84.47.25,1.13.49,1.98.72,1.36.33,2.42.72,3.19,1.18.77.46,1.31.97,1.62,1.55.31.58.47,1.23.47,1.94,0,1.25-.45,2.25-1.35,3.01s-2.18,1.13-3.83,1.13c-.61,0-1.11-.05-1.52-.16-.41-.11-.74-.22-1-.33-.26-.11-.49-.16-.68-.16s-.34.06-.45.17l-.33.33c-.11.11-.25.16-.42.16-.13,0-.23-.04-.3-.12-.07-.08-.15-.22-.22-.42l-1.07-3.19c-.09-.27-.12-.49-.08-.66.03-.17.14-.29.3-.35.18-.06.33-.05.47.01s.25.19.35.36c.44.83.91,1.49,1.42,1.98.51.49,1.05.83,1.62,1.03.57.2,1.15.31,1.75.31.94,0,1.65-.2,2.12-.6.47-.4.71-.93.71-1.58,0-.39-.1-.74-.3-1.07s-.56-.63-1.09-.91c-.53-.28-1.27-.54-2.23-.79-1.2-.28-2.16-.62-2.87-1.04-.71-.42-1.22-.92-1.53-1.5-.31-.58-.46-1.26-.46-2.02s.2-1.48.59-2.08c.39-.61.94-1.08,1.66-1.41.71-.34,1.55-.51,2.52-.51.62,0,1.12.06,1.51.19.39.12.71.25.97.37s.47.19.66.19.36-.06.48-.19.23-.25.34-.37.24-.19.4-.19c.12,0,.22.04.3.13s.14.22.18.39l.83,3.02c.06.28.08.51.06.69-.02.18-.12.31-.3.38-.17.07-.32.06-.45-.04-.13-.09-.26-.25-.4-.47-.58-1.11-1.26-1.9-2.04-2.36-.78-.46-1.59-.69-2.41-.69Z"/>
+        <path d="M161.82,59.18l-.83-.22c-.24-.06-.4-.13-.48-.22-.08-.09-.13-.19-.13-.3,0-.15.05-.26.15-.33.1-.07.23-.11.4-.11h1c.25,0,.45-.04.6-.12.15-.08.29-.23.39-.45l1.26-2.19c.14-.23.28-.39.42-.48.14-.09.29-.14.45-.14s.28.05.37.15c.09.1.13.24.13.43v13.08c0,.69.14,1.22.43,1.58s.68.54,1.18.54c.36,0,.63-.06.83-.18.2-.12.36-.26.48-.42.12-.16.23-.3.34-.42.11-.12.23-.2.37-.22.13,0,.23.02.29.1.06.08.09.2.08.38-.02.44-.18.85-.48,1.23-.3.38-.71.69-1.24.94-.53.24-1.14.36-1.83.36-1.08,0-1.95-.28-2.59-.85-.65-.57-.97-1.41-.97-2.54v-8.78c0-.23-.05-.4-.14-.53-.09-.12-.26-.22-.5-.28ZM164.21,59.11v-1.12h4.66c.19,0,.33.03.44.1.1.07.16.18.16.33,0,.19-.1.35-.3.48-.2.13-.51.2-.94.2h-4.02Z"/>
+      </g>
+    </symbol>
+
+    <!-- ============== Platform logos (monochrome — walnut on bone) ============== -->
+
+    <!-- Apple Podcasts -->
+    <symbol id="logo-apple" viewBox="0 0 36 36">
+      <rect width="36" height="36" rx="8" fill="#3A2A1F"/>
+      <ellipse cx="18" cy="14" rx="2.6" ry="3.4" fill="#F1E7D3"/>
+      <line x1="18" y1="17" x2="18" y2="22.5" stroke="#F1E7D3" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M13.6 18 Q18 21 22.4 18" stroke="#F1E7D3" fill="none" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M11 21.5 Q18 26 25 21.5" stroke="#F1E7D3" fill="none" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="18" cy="27.5" r="1.6" fill="#F1E7D3"/>
+    </symbol>
+
+    <!-- Spotify -->
+    <symbol id="logo-spotify" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="18" fill="#3A2A1F"/>
+      <path d="M9 13.4 Q18 11 27 14.4" stroke="#F1E7D3" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M10.4 18.2 Q18 16.2 25 18.6" stroke="#F1E7D3" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M11.6 22.4 Q18 21 23.6 22.6" stroke="#F1E7D3" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Pocket Casts -->
+    <symbol id="logo-pocket" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="18" fill="#3A2A1F"/>
+      <circle cx="18" cy="18" r="12.5" fill="none" stroke="#F1E7D3" stroke-width="1.6" opacity=".35"/>
+      <circle cx="18" cy="18" r="9" fill="none" stroke="#F1E7D3" stroke-width="1.6" opacity=".7"/>
+      <circle cx="18" cy="18" r="5.6" fill="#F1E7D3"/>
+      <polygon points="16.4,15 16.4,21 21,18" fill="#3A2A1F"/>
+    </symbol>
+
+    <!-- Overcast -->
+    <symbol id="logo-overcast" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="18" fill="#3A2A1F"/>
+      <circle cx="18" cy="24.2" r="2" fill="#F1E7D3"/>
+      <path d="M12.6 19.6 Q18 14.5 23.4 19.6" fill="none" stroke="#F1E7D3" stroke-width="2" stroke-linecap="round"/>
+      <path d="M9.4 17 Q18 9 26.6 17" fill="none" stroke="#F1E7D3" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============== NAV ============== -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#">
+        <svg class="logo" viewBox="0 0 169.57 72.25" aria-label="The Bet Podcast"><use href="#bm-full"/></svg>
+      </a>
+      <div class="right-cluster">
+        <div class="links">
+          <a href="#episodes">Episodes</a>
+          <a href="#about">About</a>
+          <a href="#">Be a Guest</a>
+          <a href="#">Contact</a>
+        </div>
+        <button class="search-btn" id="search-btn" aria-label="Search (⌘K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+        </button>
+        <a class="listen-btn" href="#listen">Listen ▸</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============== SEARCH PANEL ============== -->
+<div class="search-panel" id="search-panel" role="dialog" aria-label="Search">
+  <div class="backdrop" id="search-backdrop"></div>
+  <div class="container">
+    <div class="input-row">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="text" id="search-input" placeholder="Search episodes, guests, topics…" autocomplete="off" />
+      <span class="shortcut">esc</span>
+      <button class="close-btn" id="search-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="results" id="search-results"></div>
+  </div>
+</div>
+
+<!-- ============== HERO ============== -->
+<header class="hero">
+  <div class="bg"></div>
+  <div class="grain"></div>
+  <div class="content wrap">
+    <div class="grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>Season One · Tuesdays</div>
+        <h1>Everyone is <em>holding</em> something.</h1>
+        <p class="lede">An honest conversation about the moment in the middle — before the breakthrough, when the outcome isn't guaranteed.</p>
+
+        <div class="meta">
+          <a class="play-cta" href="#latest">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+            <span>Play the latest</span>
+          </a>
+          <div class="item">
+            <div class="lbl">Hosted by</div>
+            <div class="val">Rita McNeil Danish, Esq.</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="right-card">
+        <div class="lbl">The signature question</div>
+        <p>What did you <em>bet on</em> — and what did you <em>walk away</em> from?</p>
+      </aside>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>scroll</span><span class="line"></span></div>
+</header>
+
+<!-- ============== LATEST (B-FRAME) ============== -->
+<section class="latest light" id="latest">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>The latest episode</div>
+      <a class="all" href="#episodes">All episodes →</a>
+    </div>
+
+    <div class="latest-card">
+      <div class="latest-grid">
+        <div class="latest-photo">
+          <div class="label"><b>Maya Chen</b> · recorded April 2026</div>
+        </div>
+
+        <div class="latest-body">
+          <span class="epno">Episode No. 12 · 52 min</span>
+          <h2>The job she took <em>on a Tuesday</em>.</h2>
+          <p class="guest">with <b>Maya Chen</b> · former product lead, now running a 6-person studio</p>
+          <p class="desc">Twelve years at the company. A title most people would frame. And then a Tuesday meeting she walked out of — without telling her partner, her parents, or the recruiter she'd been ignoring for eight months. A conversation about the bets we make before we have permission to make them.</p>
+
+          <div class="actions">
+            <a class="play" href="#"><svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>Play episode</a>
+            <a class="secondary" href="#">Read transcript</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section class="about light" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-portrait">
+        <div class="signoff"><b>Rita McNeil Danish, Esq.</b></div>
+      </div>
+      <div class="about-body">
+        <div class="eyebrow">About the host</div>
+        <h3>The show she <em>was always going to make.</em></h3>
+        <p>Rita is a recovering attorney, a former judge, a law-firm partner, a CEO, an entrepreneur, a mentor. Three decades of bets — taken, refused, almost-taken. The Bet is the show she was always going to make: honest, unscripted conversation about the decisions we make when the outcome isn't guaranteed.</p>
+        <p>She goes where the others don't — the moment of doubt, the personal bet, the quiet decision nobody narrates.</p>
+
+        <div class="pillars">
+          <span class="pillar">Intimacy</span>
+          <span class="pillar">Authenticity</span>
+          <span class="pillar">Specificity</span>
+          <span class="pillar">Emotional truth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== EPISODE GRID ============== -->
+<section class="episodes light" id="episodes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="dot"></span>The first season</div>
+      <a class="all" href="#">View all →</a>
+    </div>
+
+    <div class="ep-grid">
+      <a class="ep-card" href="#">
+        <div class="img" style="background-image:url('assets/Photography/RitaMcNeilDanishPortrait-43.jpg')"></div>
+        <div class="wash"></div>
+        <div class="ep-meta"><span class="num">12</span><span class="duration">52 min</span></div>
+        <div class="body">
+          <p class="title">The job she took <em>on a Tuesday</em>.</p>
+          <span class="guest">Maya Chen</span>
+        </div>
+      </a>
+      <a class="ep-card" href="#">
+        <div class="img" style="background-image:url('assets/Photography/Guest.jpg')"></div>
+        <div class="wash"></div>
+        <div class="ep-meta"><span class="num">11</span><span class="duration">48 min</span></div>
+        <div class="body">
+          <p class="title">Six months of <em>not saying it</em>.</p>
+          <span class="guest">Daniel Okafor</span>
+        </div>
+      </a>
+      <a class="ep-card" href="#">
+        <div class="img" style="background-image:url('assets/Photography/RitaMcNeilDanishPortrait-13.jpg')"></div>
+        <div class="wash"></div>
+        <div class="ep-meta"><span class="num">10</span><span class="duration">56 min</span></div>
+        <div class="body">
+          <p class="title">The marriage she <em>walked back into</em>.</p>
+          <span class="guest">Sarah Lin</span>
+        </div>
+      </a>
+      <a class="ep-card" href="#">
+        <div class="img" style="background-image:url('assets/Photography/RitaMcNeilDanishPortrait-15.jpg')"></div>
+        <div class="wash"></div>
+        <div class="ep-meta"><span class="num">09</span><span class="duration">44 min</span></div>
+        <div class="body">
+          <p class="title">The number he wrote down <em>at nineteen</em>.</p>
+          <span class="guest">Marcus Hill</span>
+        </div>
+      </a>
+      <a class="ep-card" href="#">
+        <div class="img" style="background-image:url('assets/Photography/RitaMcNeilDanishPortrait-10a.jpg')"></div>
+        <div class="wash"></div>
+        <div class="ep-meta"><span class="num">08</span><span class="duration">51 min</span></div>
+        <div class="body">
+          <p class="title">The room she <em>didn't enter</em>.</p>
+          <span class="guest">Priya Shah</span>
+        </div>
+      </a>
+      <a class="ep-card" href="#">
+        <div class="img" style="background-image:url('assets/Photography/RitaMcNeilDanishPortrait-4.jpg')"></div>
+        <div class="wash"></div>
+        <div class="ep-meta"><span class="num">07</span><span class="duration">58 min</span></div>
+        <div class="body">
+          <p class="title">What he told the surgeon, and <em>nobody else</em>.</p>
+          <span class="guest">James Whitfield, MD</span>
+        </div>
+      </a>
+      <a class="ep-card" href="#">
+        <div class="img" style="background-image:url('assets/Photography/RitaMcNeilDanishPortrait-5.jpg')"></div>
+        <div class="wash"></div>
+        <div class="ep-meta"><span class="num">06</span><span class="duration">47 min</span></div>
+        <div class="body">
+          <p class="title">The friendship she <em>didn't repair</em>.</p>
+          <span class="guest">Aisha Bernard</span>
+        </div>
+      </a>
+      <a class="ep-card" href="#">
+        <div class="img" style="background-image:url('assets/Photography/Rita_texture2.jpg')"></div>
+        <div class="wash"></div>
+        <div class="ep-meta"><span class="num">05</span><span class="duration">53 min</span></div>
+        <div class="body">
+          <p class="title">A founder, his cofounder, and <em>one quiet email</em>.</p>
+          <span class="guest">Ben Rivera</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== LISTEN ============== -->
+<section class="listen light" id="listen">
+  <div class="wrap">
+    <div class="listen-grid">
+      <div>
+        <div class="eyebrow">Subscribe</div>
+        <h3>Wherever you <em>do your listening.</em></h3>
+        <p class="lede">Subscribe in your podcast app, or get the occasional notification when a new episode drops.</p>
+        <form class="notify-form" onsubmit="event.preventDefault()">
+          <input type="email" placeholder="your email" />
+          <button type="submit">Notify me →</button>
+        </form>
+        <p class="notify-helper">Future notifications, news, and the occasional insight from The Bet. No regular cadence.</p>
+      </div>
+
+      <div class="platforms">
+        <a class="plat" href="#">
+          <div class="left">
+            <span class="logo"><svg viewBox="0 0 36 36"><use href="#logo-apple"/></svg></span>
+            <span class="pname">Apple Podcasts</span>
+          </div>
+          <span class="right">Subscribe <span class="arr">→</span></span>
+        </a>
+        <a class="plat" href="#">
+          <div class="left">
+            <span class="logo"><svg viewBox="0 0 36 36"><use href="#logo-spotify"/></svg></span>
+            <span class="pname">Spotify</span>
+          </div>
+          <span class="right">Subscribe <span class="arr">→</span></span>
+        </a>
+        <a class="plat" href="#">
+          <div class="left">
+            <span class="logo"><svg viewBox="0 0 36 36"><use href="#logo-pocket"/></svg></span>
+            <span class="pname">Pocket Casts</span>
+          </div>
+          <span class="right">Subscribe <span class="arr">→</span></span>
+        </a>
+        <a class="plat" href="#">
+          <div class="left">
+            <span class="logo"><svg viewBox="0 0 36 36"><use href="#logo-overcast"/></svg></span>
+            <span class="pname">Overcast</span>
+          </div>
+          <span class="right">Subscribe <span class="arr">→</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <a class="brand" href="#" aria-label="The Bet Podcast">
+          <svg class="mark" viewBox="0 0 169.57 72.25"><use href="#bm-full"/></svg>
+        </a>
+        <p class="tag">A conversation about the moment in the middle. New episodes every Tuesday.</p>
+      </div>
+      <div class="col">
+        <h5>The show</h5>
+        <a href="#episodes">Episodes</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="col">
+        <h5>Connect</h5>
+        <a href="#">Be a Guest</a>
+        <a href="#">Contact</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="col">
+        <h5>Listen</h5>
+        <a href="#">Apple Podcasts</a>
+        <a href="#">Spotify</a>
+        <a href="#">Pocket Casts</a>
+        <a href="#">Overcast</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 The Bet Podcast · Hosted by Rita McNeil Danish, Esq.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ============== SMART SCROLL NAV ============== */
+  const nav = document.getElementById('nav');
+  let lastY = window.scrollY;
+  const HIDE_THRESHOLD = 200; // don't hide nav inside the hero
+  const DELTA_MIN = 4;        // ignore tiny scrolls
+
+  const onScroll = () => {
+    const y = window.scrollY;
+
+    // Always show at the very top
+    if (y < 60) {
+      nav.classList.remove('hidden');
+      nav.classList.remove('scrolled');
+      lastY = y;
+      return;
+    }
+
+    nav.classList.add('scrolled');
+
+    const delta = y - lastY;
+    if (delta > DELTA_MIN && y > HIDE_THRESHOLD) {
+      nav.classList.add('hidden');         // scrolling DOWN → fade out
+    } else if (delta < -DELTA_MIN) {
+      nav.classList.remove('hidden');      // scrolling UP → fade in
+    }
+    lastY = y;
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ============== SEARCH ============== */
+  const searchBtn      = document.getElementById('search-btn');
+  const searchPanel    = document.getElementById('search-panel');
+  const searchInput    = document.getElementById('search-input');
+  const searchResults  = document.getElementById('search-results');
+  const searchBackdrop = document.getElementById('search-backdrop');
+  const searchClose    = document.getElementById('search-close');
+
+  const searchData = [
+    { ep:"12", title:"The job she took on a Tuesday.",                     guest:"Maya Chen",            type:"Episode" },
+    { ep:"11", title:"Six months of not saying it.",                       guest:"Daniel Okafor",        type:"Episode" },
+    { ep:"10", title:"The marriage she walked back into.",                 guest:"Sarah Lin",            type:"Episode" },
+    { ep:"09", title:"The number he wrote down at nineteen.",              guest:"Marcus Hill",          type:"Episode" },
+    { ep:"08", title:"The room she didn't enter.",                         guest:"Priya Shah",           type:"Episode" },
+    { ep:"07", title:"What he told the surgeon, and nobody else.",         guest:"James Whitfield, MD",  type:"Episode" },
+    { ep:"06", title:"The friendship she didn't repair.",                  guest:"Aisha Bernard",        type:"Episode" },
+    { ep:"05", title:"A founder, his cofounder, and one quiet email.",     guest:"Ben Rivera",           type:"Episode" },
+    {           title:"The signature question",                                                          type:"About"   },
+    {           title:"About Rita McNeil Danish",                                                        type:"Host"    },
+    {           title:"Be a Guest",                                                                      type:"Connect" },
+    {           title:"Subscribe — Apple Podcasts, Spotify, Pocket Casts, Overcast",                     type:"Listen"  }
+  ];
+
+  const openSearch = () => {
+    searchPanel.classList.add('open');
+    requestAnimationFrame(() => searchInput.focus());
+    renderResults('');
+  };
+  const closeSearch = () => {
+    searchPanel.classList.remove('open');
+    searchInput.value = '';
+  };
+
+  searchBtn.addEventListener('click', openSearch);
+  searchClose.addEventListener('click', closeSearch);
+  searchBackdrop.addEventListener('click', closeSearch);
+
+  document.addEventListener('keydown', (e) => {
+    // Cmd/Ctrl + K toggles
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (searchPanel.classList.contains('open')) closeSearch(); else openSearch();
+    }
+    if (e.key === 'Escape' && searchPanel.classList.contains('open')) closeSearch();
+  });
+
+  const escapeHTML = (s) => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const highlight = (text, q) => {
+    const safe = escapeHTML(text);
+    if (!q) return safe;
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return safe.replace(re, '<mark>$1</mark>');
+  };
+
+  const renderResults = (q) => {
+    const query = q.trim();
+    if (!query) {
+      searchResults.innerHTML = `
+        <div class="empty">
+          <span class="label">Try searching for</span>
+          <div class="chips">
+            <span class="chip" data-q="Maya Chen">Maya Chen</span>
+            <span class="chip" data-q="a Tuesday">a Tuesday</span>
+            <span class="chip" data-q="marriage">marriage</span>
+            <span class="chip" data-q="Rita">Rita</span>
+            <span class="chip" data-q="subscribe">subscribe</span>
+          </div>
+        </div>`;
+      searchResults.querySelectorAll('.chip').forEach(c => {
+        c.addEventListener('click', () => {
+          searchInput.value = c.dataset.q;
+          renderResults(c.dataset.q);
+          searchInput.focus();
+        });
+      });
+      return;
+    }
+
+    const lower = query.toLowerCase();
+    const matches = searchData.filter(item =>
+      item.title.toLowerCase().includes(lower) ||
+      (item.guest && item.guest.toLowerCase().includes(lower)) ||
+      (item.ep && item.ep.toLowerCase() === lower) ||
+      item.type.toLowerCase().includes(lower)
+    );
+
+    if (matches.length === 0) {
+      searchResults.innerHTML = `<div class="no-results">No matches for "${escapeHTML(query)}". Try a guest name, an episode number, or a feeling you can't quite place.</div>`;
+      return;
+    }
+
+    searchResults.innerHTML = matches.map(item => `
+      <a class="result" href="#">
+        <div class="ep-num">${item.ep ? '№' + item.ep : '·'}</div>
+        <div class="info">
+          <p class="title">${highlight(item.title, query)}</p>
+          ${item.guest ? `<div class="guest">${highlight(item.guest, query)}</div>` : ''}
+        </div>
+        <div class="type">${item.type}</div>
+      </a>
+    `).join('');
+  };
+
+  searchInput.addEventListener('input', (e) => renderResults(e.target.value));
+</script>
+
+</body>
+</html>

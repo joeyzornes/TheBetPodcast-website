@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Bet Podcast — Concept 01: The Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600;700&display=swap" />
+<style>
+  :root{
+    --bone:#F1E7D3;
+    --parchment:#EADFC7;
+    --cream:#F6EEDB;
+    --logo-cream:#EEE6DB;
+    --ink:#2A1E16;
+    --logo-brown:#4B4339;
+    --walnut:#3A2A1F;
+    --garnet:#6E1E20;
+    --brass:#B4884A;
+    --sage:#8A9A82;
+    --terracotta:#AB5648;
+    --muted:#7a6b58;
+    --rule:#d8cdb6;
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bone);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%;display:block;height:auto}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 56px}
+  @media(max-width:768px){.wrap{padding:0 22px}}
+
+  /* ============== NAV ============== */
+  .nav{position:sticky;top:0;background:var(--bone);z-index:10;border-bottom:1px solid var(--rule)}
+  .nav .row{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:24px}
+  .nav .brand{display:flex;align-items:center;gap:10px}
+  .nav .brand .mark{width:24px;height:24px;color:var(--logo-brown)}
+  .nav .brand .name{font-family:var(--serif);font-weight:400;font-size:16px;letter-spacing:.005em}
+  .nav .brand .name em{font-style:italic;color:var(--terracotta);font-weight:400}
+  .nav .links{display:flex;gap:28px;align-items:center}
+  .nav .links a{font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--ink);opacity:.78;transition:opacity .15s ease}
+  .nav .links a:hover{opacity:1}
+  .nav .listen-btn{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--cream);background:var(--ink);padding:10px 16px;border-radius:2px;display:inline-flex;align-items:center;gap:8px}
+  .nav .listen-btn:hover{background:var(--terracotta)}
+  @media(max-width:768px){.nav .links{display:none}}
+
+  /* ============== HERO ============== */
+  .hero{padding:64px 0 80px;border-bottom:1px solid var(--rule)}
+  .hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:64px;align-items:end}
+  @media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:40px}}
+  .hero .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:24px}
+  .hero .eyebrow .dot{width:4px;height:4px;background:var(--terracotta);border-radius:50%}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(48px,7vw,108px);line-height:.96;letter-spacing:-.025em;margin:0;color:var(--ink)}
+  .hero h1 em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .hero .lede{font-family:var(--serif);font-weight:300;font-style:italic;font-size:clamp(18px,1.6vw,22px);line-height:1.42;color:var(--ink);max-width:32ch;margin:28px 0 0;opacity:.85}
+  .hero .meta{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}
+  .hero .meta .item{display:flex;flex-direction:column;gap:2px}
+  .hero .meta .lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .hero .meta .val{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--ink)}
+
+  .hero-portrait{position:relative;aspect-ratio:4/5;background:url('assets/Photography/RitaMcNeilDanishPortrait-13.jpg') center/cover;border-radius:2px;overflow:hidden}
+  .hero-portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,30,22,0) 60%,rgba(42,30,22,.45) 100%)}
+  .hero-portrait .caption{position:absolute;left:18px;bottom:16px;color:var(--cream);font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:.01em;z-index:2;text-shadow:0 1px 8px rgba(26,18,12,.5)}
+  .hero-portrait .caption b{font-style:normal;font-weight:500}
+
+  /* ============== Q-BAR ============== */
+  .qbar{padding:56px 0;border-bottom:1px solid var(--rule);background:var(--cream)}
+  .qbar-inner{display:flex;align-items:flex-start;gap:24px;max-width:880px;margin:0 auto}
+  .qbar .qmark{font-family:var(--sans);font-weight:500;color:var(--terracotta);font-size:96px;line-height:.7;margin:0;letter-spacing:-.06em;flex:none}
+  .qbar p{font-family:var(--serif);font-weight:300;font-size:clamp(22px,2.6vw,34px);line-height:1.18;color:var(--ink);margin:6px 0 0;letter-spacing:-.012em}
+  .qbar p em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .qbar .src{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:12px;font-weight:600}
+
+  /* ============== LATEST EPISODE ============== */
+  .latest{padding:88px 0;border-bottom:1px solid var(--rule)}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:36px}
+  .section-head .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:600;display:flex;align-items:center;gap:12px}
+  .section-head .eyebrow .n{font-family:var(--serif);font-style:italic;color:var(--terracotta);font-size:18px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1}
+  .section-head .eyebrow .dot{width:4px;height:4px;background:var(--terracotta);border-radius:50%}
+  .section-head .all{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+
+  .latest-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+  @media(max-width:960px){.latest-grid{grid-template-columns:1fr;gap:32px}}
+  .latest-art{position:relative;aspect-ratio:1/1;background:#1a120c;border-radius:2px;overflow:hidden}
+  .latest-art .img{position:absolute;inset:0;background:url('assets/Photography/RitaMcNeilDanishPortrait-43.jpg') center/cover;filter:saturate(.85) contrast(1.05)}
+  .latest-art::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(171,86,72,.18) 0%,rgba(58,42,31,.34) 100%);mix-blend-mode:multiply}
+  .latest-art .badge{position:absolute;top:18px;left:18px;background:var(--terracotta);color:var(--cream);font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;padding:6px 10px;border-radius:1px;z-index:3}
+  .latest-art .footer{position:absolute;left:0;right:0;bottom:0;padding:18px 22px;color:var(--cream);font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;display:flex;justify-content:space-between;z-index:3}
+
+  .latest-body{padding-top:8px}
+  .latest-body .epno{font-family:var(--serif);font-style:italic;color:var(--terracotta);font-size:18px;letter-spacing:0;margin-bottom:14px;display:block}
+  .latest-body h2{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1.04;letter-spacing:-.02em;margin:0;color:var(--ink)}
+  .latest-body h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .latest-body .guest{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:18px;margin:14px 0 0}
+  .latest-body .guest b{color:var(--ink);font-style:normal;font-weight:500}
+  .latest-body .desc{font-family:var(--sans);font-size:15px;line-height:1.6;color:var(--ink);margin:24px 0 0;max-width:54ch;opacity:.88}
+  .latest-body .actions{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+  .latest-body .play{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:2px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  .latest-body .play:hover{background:var(--terracotta)}
+  .latest-body .secondary{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--ink);padding:14px 22px;border:1px solid var(--ink);border-radius:2px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+  .latest-body .secondary:hover{background:var(--ink);color:var(--cream)}
+  .latest-body .runtime{display:flex;gap:24px;margin-top:28px;padding-top:24px;border-top:1px dashed var(--rule)}
+  .latest-body .runtime .item{display:flex;flex-direction:column;gap:2px}
+  .latest-body .runtime .lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .latest-body .runtime .val{font-family:var(--serif);font-size:15px;color:var(--ink)}
+
+  /* ============== ABOUT ============== */
+  .about{padding:96px 0;background:var(--parchment);border-bottom:1px solid var(--rule)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:center}
+  @media(max-width:960px){.about-grid{grid-template-columns:1fr;gap:40px}}
+  .about-portrait{aspect-ratio:4/5;background:url('assets/Photography/RitaMcNeilDanishPortrait-15.jpg') center 25%/cover;border-radius:2px}
+  .about-body h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,44px);line-height:1.06;letter-spacing:-.018em;margin:14px 0 0;color:var(--ink)}
+  .about-body h3 em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .about-body p{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);margin:24px 0 0;max-width:56ch;opacity:.9}
+  .about-body .pillars{display:flex;gap:8px;margin-top:32px;flex-wrap:wrap}
+  .about-body .pillar{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--terracotta);padding:6px 14px;border:1px solid var(--terracotta);border-radius:2px;background:transparent}
+  .about-body .signoff{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--muted);margin-top:32px;display:flex;align-items:center;gap:10px}
+  .about-body .signoff::before{content:"";width:24px;height:1px;background:var(--muted)}
+
+  /* ============== EPISODES ============== */
+  .episodes{padding:96px 0;border-bottom:1px solid var(--rule)}
+  .ep-list{display:grid;grid-template-columns:1fr;gap:0}
+  .ep-row{display:grid;grid-template-columns:80px 1fr 200px 120px;gap:32px;padding:28px 0;border-bottom:1px solid var(--rule);align-items:center;transition:background .15s ease}
+  .ep-row:hover{background:var(--cream)}
+  .ep-row .num{font-family:var(--serif);font-style:italic;color:var(--terracotta);font-size:22px}
+  .ep-row .title{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;color:var(--ink);letter-spacing:-.005em}
+  .ep-row .title em{font-style:italic;color:var(--terracotta)}
+  .ep-row .guest{font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:500}
+  .ep-row .duration{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right}
+  @media(max-width:768px){
+    .ep-row{grid-template-columns:50px 1fr;gap:14px}
+    .ep-row .guest,.ep-row .duration{grid-column:2;text-align:left;padding-top:4px}
+    .ep-row .title{font-size:18px}
+  }
+
+  /* ============== LISTEN / SUBSCRIBE ============== */
+  .listen{padding:96px 0;background:var(--ink);color:var(--cream)}
+  .listen .eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:14px}
+  .listen h3{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.2vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;color:var(--cream);max-width:18ch}
+  .listen h3 em{font-style:italic;color:var(--sage);font-weight:300}
+  .listen .platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:48px}
+  @media(max-width:768px){.listen .platforms{grid-template-columns:repeat(2,1fr)}}
+  .listen .plat{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border:1px solid rgba(238,230,219,.18);border-radius:2px;transition:background .15s ease,border-color .15s ease}
+  .listen .plat:hover{background:rgba(238,230,219,.06);border-color:var(--brass)}
+  .listen .plat .pname{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--cream)}
+  .listen .plat .ptag{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:600}
+
+  .listen .news{margin-top:64px;padding-top:48px;border-top:1px solid rgba(238,230,219,.18);display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center}
+  @media(max-width:768px){.listen .news{grid-template-columns:1fr;gap:24px}}
+  .listen .news h4{font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.15;margin:0;color:var(--cream)}
+  .listen .news h4 em{font-style:italic;color:var(--sage);font-weight:300}
+  .listen .news .form{display:flex;gap:0;align-items:center;border-bottom:1px solid var(--brass);max-width:520px}
+  .listen .news input{flex:1;background:transparent;border:none;outline:none;color:var(--cream);font-family:var(--serif);font-style:italic;font-size:18px;padding:14px 0;letter-spacing:.005em}
+  .listen .news input::placeholder{color:#a39684}
+  .listen .news button{background:transparent;border:none;color:var(--brass);font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;padding:14px 4px 14px 18px;cursor:pointer}
+  .listen .news button:hover{color:var(--cream)}
+
+  /* ============== FOOTER ============== */
+  footer{background:var(--walnut);color:#cdbfa6;padding:56px 0 40px}
+  footer .row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px}
+  @media(max-width:768px){footer .row{grid-template-columns:1fr 1fr;gap:24px}}
+  footer .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  footer .brand .mark{width:24px;height:24px;color:var(--logo-cream)}
+  footer .brand .name{font-family:var(--serif);font-size:16px;color:var(--cream)}
+  footer .brand .name em{color:var(--brass);font-style:italic}
+  footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:#a39684;max-width:30ch;line-height:1.4}
+  footer .col h5{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:6px 0 14px}
+  footer .col a{display:block;font-family:var(--sans);font-size:13px;color:#cdbfa6;padding:4px 0;letter-spacing:.005em}
+  footer .col a:hover{color:var(--cream)}
+  footer .legal{margin-top:48px;padding-top:24px;border-top:1px solid rgba(238,230,219,.12);display:flex;justify-content:space-between;font-size:11px;color:#7a6b58;letter-spacing:.06em;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<!-- ============== INLINE LOGO SVG SYMBOLS ============== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bm" viewBox="0 0 61.88 82.54">
+      <path d="M3.58,2.98l25.92,21.59c.91.76,1.44,1.88,1.44,3.07v27.49s0,0,0,0v12.99c0,1.56-1.83,2.42-3.03,1.41l-7.32-6.14-.04.03L2.73,48.57c-1.08-.9-2.73-.13-2.73,1.28v29.56c0,1.73,1.41,3.14,3.14,3.14h45.48l1.08-.55,10.65-8.38c.96-.76,1.53-1.92,1.53-3.14v-15.93c0-1.9-.84-3.7-2.3-4.91l-9.4-7.83c-.53-.45-.52-1.27.02-1.7l10.15-7.99c.96-.76,1.53-1.92,1.53-3.14V12.47c0-1.37-.61-2.66-1.66-3.54l-9.18-7.64c-1-.84-2.27-1.29-3.57-1.29H4.66c-1.58,0-2.29,1.97-1.08,2.98Z" fill="currentColor"/>
+      <path d="M2.02,16.17l17.79,14.85c.48.4.76.99.76,1.62v13.43c0,1.12-1.31,1.73-2.17,1.01l-10.8-9.1c-.96-.81-2.34-.83-3.33-.06l-2.86,2.25C.84,40.62,0,40.21,0,39.48v-17.78s0-4.6,0-4.6c0-1.04,1.22-1.61,2.02-.94Z" fill="#AB5648"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <div class="wrap">
+    <div class="row">
+      <a class="brand" href="#">
+        <svg class="mark" viewBox="0 0 61.88 82.54"><use href="#bm"/></svg>
+        <span class="name">The <em>Bet</em> Podcast</span>
+      </a>
+      <div class="links">
+        <a href="#latest">Latest</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#about">About</a>
+        <a href="#about">Host</a>
+        <a href="#listen">Subscribe</a>
+      </div>
+      <a class="listen-btn" href="#listen">Listen <span style="font-size:14px;line-height:0">→</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============== HERO ============== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>An honest podcast · Hosted by Rita McNeil Danish</div>
+        <h1>Everyone is <em>holding</em> something.</h1>
+        <p class="lede">A conversation about the moment in the middle — the part nobody puts in the LinkedIn post.</p>
+
+        <div class="meta">
+          <div class="item">
+            <div class="lbl">Season</div>
+            <div class="val">One · 2026</div>
+          </div>
+          <div class="item">
+            <div class="lbl">New episodes</div>
+            <div class="val">Every Tuesday</div>
+          </div>
+          <div class="item">
+            <div class="lbl">Length</div>
+            <div class="val">42–58 minutes</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-portrait">
+        <div class="caption"><b>Rita McNeil Danish</b> · host</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============== Q-BAR ============== -->
+<section class="qbar">
+  <div class="wrap">
+    <div class="qbar-inner">
+      <p class="qmark">&ldquo;</p>
+      <div>
+        <p>What did you <em>bet on</em> — and what did you <em>walk away</em> from?</p>
+        <div class="src">The signature question</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== LATEST EPISODE ============== -->
+<section class="latest" id="latest">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="n">12</span><span class="dot"></span>The latest</div>
+      <a class="all" href="#episodes">All episodes →</a>
+    </div>
+
+    <div class="latest-grid">
+      <div class="latest-art">
+        <div class="img"></div>
+        <div class="badge">New</div>
+        <div class="footer">
+          <span>EP 12</span>
+          <span>52 min</span>
+        </div>
+      </div>
+
+      <div class="latest-body">
+        <span class="epno">No. 12 · Released May 7, 2026</span>
+        <h2>The job she took <em>on a Tuesday</em>.</h2>
+        <p class="guest">with <b>Maya Chen</b> — former product lead, now running a 6-person studio out of her dining room</p>
+        <p class="desc">Twelve years at the company. A title most people would frame. And then a Tuesday meeting she walked out of — without telling her partner, her parents, or the recruiter she'd been ignoring for eight months. A conversation about the bets we make before we have permission to make them.</p>
+
+        <div class="actions">
+          <a class="play" href="#">▶ Play episode</a>
+          <a class="secondary" href="#">Read transcript</a>
+        </div>
+
+        <div class="runtime">
+          <div class="item"><div class="lbl">The bet</div><div class="val">A studio of her own</div></div>
+          <div class="item"><div class="lbl">The walk-away</div><div class="val">12 years of safety</div></div>
+          <div class="item"><div class="lbl">Recorded</div><div class="val">Brooklyn · April</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== ABOUT ============== -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-portrait"></div>
+      <div class="about-body">
+        <div class="eyebrow" style="font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terracotta);font-weight:600">About the show</div>
+        <h3>The show she <em>was always going to make.</em></h3>
+        <p>The Bet is honest, unscripted conversation about risk, doubt, and the decisions we make when the outcome isn't guaranteed — at work, in marriage, in friendship, in life. Hosted by Rita McNeil Danish, Esq., a recovering attorney, former judge, law-firm partner, CEO, and three-decade veteran of bets taken, refused, and almost-taken.</p>
+        <p>It goes where the others don't: the moment of doubt, the personal bet, the quiet decision nobody narrates.</p>
+
+        <div class="pillars">
+          <span class="pillar">Intimacy.</span>
+          <span class="pillar">Authenticity.</span>
+          <span class="pillar">Specificity.</span>
+          <span class="pillar">Emotional truth.</span>
+        </div>
+
+        <div class="signoff">A Bonfire Red production</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== EPISODES ============== -->
+<section class="episodes" id="episodes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow"><span class="n">Archive</span><span class="dot"></span>The first season</div>
+      <a class="all" href="#">View all 12 →</a>
+    </div>
+
+    <div class="ep-list">
+      <a class="ep-row" href="#">
+        <div class="num">12</div>
+        <div class="title">The job she took <em>on a Tuesday</em>.</div>
+        <div class="guest">Maya Chen</div>
+        <div class="duration">52 min · May 7</div>
+      </a>
+      <a class="ep-row" href="#">
+        <div class="num">11</div>
+        <div class="title">Six months of <em>not saying it</em>.</div>
+        <div class="guest">Daniel Okafor</div>
+        <div class="duration">48 min · Apr 30</div>
+      </a>
+      <a class="ep-row" href="#">
+        <div class="num">10</div>
+        <div class="title">The marriage she <em>walked back into</em>.</div>
+        <div class="guest">Sarah Lin</div>
+        <div class="duration">56 min · Apr 23</div>
+      </a>
+      <a class="ep-row" href="#">
+        <div class="num">09</div>
+        <div class="title">The number he wrote down <em>at nineteen</em>.</div>
+        <div class="guest">Marcus Hill</div>
+        <div class="duration">44 min · Apr 16</div>
+      </a>
+      <a class="ep-row" href="#">
+        <div class="num">08</div>
+        <div class="title">The room she <em>didn't enter</em>.</div>
+        <div class="guest">Priya Shah</div>
+        <div class="duration">51 min · Apr 9</div>
+      </a>
+      <a class="ep-row" href="#">
+        <div class="num">07</div>
+        <div class="title">What he told the surgeon, and <em>nobody else</em>.</div>
+        <div class="guest">James Whitfield, MD</div>
+        <div class="duration">58 min · Apr 2</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============== LISTEN ============== -->
+<section class="listen" id="listen">
+  <div class="wrap">
+    <div class="eyebrow">Subscribe</div>
+    <h3>Wherever you <em>do your listening.</em></h3>
+
+    <div class="platforms">
+      <a class="plat" href="#">
+        <span class="ptag">01</span>
+        <span class="pname">Apple Podcasts</span>
+      </a>
+      <a class="plat" href="#">
+        <span class="ptag">02</span>
+        <span class="pname">Spotify</span>
+      </a>
+      <a class="plat" href="#">
+        <span class="ptag">03</span>
+        <span class="pname">Overcast</span>
+      </a>
+      <a class="plat" href="#">
+        <span class="ptag">04</span>
+        <span class="pname">RSS feed</span>
+      </a>
+    </div>
+
+    <div class="news">
+      <h4>A short letter, every <em>other Tuesday</em>.</h4>
+      <form class="form" onsubmit="event.preventDefault()">
+        <input type="email" placeholder="your email" />
+        <button type="submit">Subscribe →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div>
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 61.88 82.54"><use href="#bm"/></svg>
+          <span class="name">The <em>Bet</em> Podcast</span>
+        </div>
+        <p class="tag">A conversation about the moment in the middle. New episodes every Tuesday.</p>
+      </div>
+      <div class="col">
+        <h5>The show</h5>
+        <a href="#latest">Latest</a>
+        <a href="#episodes">Episodes</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="col">
+        <h5>Listen</h5>
+        <a href="#">Apple Podcasts</a>
+        <a href="#">Spotify</a>
+        <a href="#">RSS</a>
+      </div>
+      <div class="col">
+        <h5>Connect</h5>
+        <a href="#">Pitch a guest</a>
+        <a href="#">Press</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 The Bet Podcast · Hosted by Rita McNeil Danish, Esq.</span>
+      <span>Built by Bonfire Red · Direction: <em style="font-style:italic;color:var(--brass)">The Hand</em></span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
